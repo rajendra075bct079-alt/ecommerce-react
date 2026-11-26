@@ -15,7 +15,7 @@ function App() {
 
   const name="Rajendra";
   const age= 24;
-
+  const showGreeting = true;
 
 
   return (
@@ -24,7 +24,10 @@ function App() {
       <h1>My company name is {name} and this company is {age} year old</h1>
       <Showname name={"Asmeet"}/>
       <Name name={"Akash"} age={14}/>
-      
+      <div>
+        {showGreeting ? (<Name name={"Rajendra"} age={25}/>):
+        (<button>Click Me</button>)}
+      </div>
 
     </>
   )
