@@ -1,36 +1,22 @@
-import { useState } from 'react';
-import './App.css'
+import { useState } from "react"
+import "./App.css"
 
+export default function App(){
+    const [name, setName] = useState("");
 
-  function Showname(props){
-    return(<div><h1>I am developer {props.name} </h1></div>)
-  } 
-
-  function Name({name, age}){
-    return(<div><h3>My team name is {name}. His age is {age}</h3></div>)
-  }
-
-function App() {
-  const [count, setCount] = useState(0);
-
-  const name="Rajendra";
-  const age= 24;
-  const showGreeting = true;
-
-
-  return (
-    <>
-      {/* Part 1 */}
-      <h1>My company name is {name} and this company is {age} year old</h1>
-      <Showname name={"Asmeet"}/>
-      <Name name={"Akash"} age={14}/>
-      <div>
-        {showGreeting ? (<Name name={"Rajendra"} age={25}/>):
-        (<button>Click Me</button>)}
-      </div>
-
-    </>
-  )
+    function handleChange(event){
+        const value = event.target.value;
+        setName(value);
+    }
+    return(
+        <div>
+            
+                <div>
+                    <input type="text" placeholder="Enter your name"
+                     onChange={handleChange}/>
+                     {name}
+                </div>
+            
+        </div>
+    )
 }
-
-export default App
